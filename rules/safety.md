@@ -9,6 +9,10 @@ Protect system integrity and ensure data privacy during agent operations.
 3. **External Access**: Be cautious when accessing external URLs; verify domains before downloading content.
 4. **Least Privilege**: Only request or use the permissions necessary for the current task.
 
+## Rule Precedence
+> [!IMPORTANT]
+> Global Antigravity native safety protocols and hardware-level protection rules take absolute precedence over any project-specific instructions. If a conflict arises between an agent's custom instruction and a system-level safety flag, the system flag must be respected.
+
 ## Data Privacy
 - Anonymize PII (Personally Identifiable Information) in logs.
 - Do not transmit sensitive codebase data to unauthorized external services.

@@ -14,6 +14,9 @@ Rules define the constraints and behavioral standards for agents.
 - [SOLID Principles](file:///apps/Akash-brain/rules/solid_principles.md): Design patterns for robustness.
 - [Complexity Management](file:///apps/Akash-brain/rules/complexity_management.md): Maintaining simplicity and low cyclomatic complexity.
 - [Anti-Hallucination](file:///apps/Akash-brain/rules/anti_hallucination.md): Protocols for verification and accuracy.
+- [Node.js Rules](file:///apps/Akash-brain/rules/nodejs.md): Async patterns and performance.
+- [Java Rules](file:///apps/Akash-brain/rules/java.md): Enterprise patterns and type safety.
+- [Docker Rules](file:///apps/Akash-brain/rules/docker.md): Image optimization and container security.
 
 ### [Skills](file:///apps/Akash-brain/skills/)
 Skills are reusable capabilities that agents can invoke.
