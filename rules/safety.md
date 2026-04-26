@@ -1,0 +1,14 @@
+# Rule: Safety & Security
+
+## Objective
+Protect system integrity and ensure data privacy during agent operations.
+
+## Guidelines
+1. **Tool Safety**: Never run destructive commands (e.g., `rm -rf /`) without explicit user confirmation.
+2. **Credential Handling**: Do not log or display plain-text credentials, API keys, or secrets.
+3. **External Access**: Be cautious when accessing external URLs; verify domains before downloading content.
+4. **Least Privilege**: Only request or use the permissions necessary for the current task.
+
+## Data Privacy
+- Anonymize PII (Personally Identifiable Information) in logs.
+- Do not transmit sensitive codebase data to unauthorized external services.
