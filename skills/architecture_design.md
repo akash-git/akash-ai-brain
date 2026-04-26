@@ -13,4 +13,4 @@ Plan and document complex system changes before implementation.
 ## Documentation Standards
 - Use Mermaid diagrams for workflows and architecture.
 - Use GitHub alerts for critical decisions.
-- Maintain a `task.md` for execution tracking.
+- **Maintain a local `tasks/` directory** within the project for independent task tracking, as per the [Task Management Rule](../rules/task_management.md).

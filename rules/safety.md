@@ -5,7 +5,7 @@ Protect system integrity and ensure data privacy during agent operations.
 
 ## Guidelines
 1. **Tool Safety**: Never run destructive commands (e.g., `rm -rf /`) without explicit user confirmation.
-2. **Credential Handling**: Do not log or display plain-text credentials, API keys, or secrets.
+2. **Credential Handling**: See [Secrets Handling Rule](./secrets_handling.md) — that file is the authoritative reference for all credential, secret, and logging protocols.
 3. **External Access**: Be cautious when accessing external URLs; verify domains before downloading content.
 4. **Least Privilege**: Only request or use the permissions necessary for the current task.
 
