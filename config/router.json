@@ -1,0 +1,29 @@
+{
+  "tiers": {
+    "Expert": {
+      "usage": "Architectural Design, complex reasoning, system strategy",
+      "cloud": "claude-3-opus-20240229",
+      "local": "antigravity-coder:latest",
+      "fallback": "Advanced"
+    },
+    "Advanced": {
+      "usage": "Core logic implementation, business rules, complex coding",
+      "cloud": "gemini-1.5-pro",
+      "local": "qwen2.5-coder:7b",
+      "fallback": "Basic"
+    },
+    "Basic": {
+      "usage": "Boilerplate, documentation, unit tests, linting",
+      "cloud": "gemini-1.5-flash",
+      "local": "llama3.2:3b",
+      "fallback": "Basic"
+    }
+  },
+  "endpoints": {
+    "local": "http://localhost:11434/api/generate",
+    "cloud": "https://api.anthropic.com/v1/messages"
+  },
+  "quota_threshold": 80,
+  "skip_router": true,
+  "skip_local": true
+}
