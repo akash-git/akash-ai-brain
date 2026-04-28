@@ -1,3 +1,8 @@
+---
+name: Testing & Quality Assurance
+description: Automated verification using TDD, E2E frameworks, and Android automation fallbacks.
+triggers: ["test", "tdd", "qa", "verification", "android", "playwright"]
+---
 # Skill: Testing & Quality Assurance
 
 ## Objective

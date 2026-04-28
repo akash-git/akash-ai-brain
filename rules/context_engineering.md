@@ -1,3 +1,8 @@
+---
+name: Context Engineering
+description: Global standards and constraints for Context Engineering.
+triggers: ["rule", "context engineering"]
+---
 # Rule: Context Engineering
 
 ## Objective

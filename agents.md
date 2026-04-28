@@ -45,6 +45,7 @@ Skills are reusable capabilities that agents can invoke.
 - [Structured Reasoning](./skills/reasoning_patterns.md): The RISEN framework and Chain-of-Thought patterns.
 - [Autonomous Execution](./skills/autonomous_execution.md): Looping workflow for Change, Test, and Fix cycles.
 - [MCP Integration](./skills/mcp_integration.md): Standardized tool-use and system connectivity.
+- [Skill Generator](./skills/skill_generator.md): Automated extraction of reusable workflows into permanent knowledge.
 
 ## Agent Definitions
 

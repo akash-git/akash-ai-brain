@@ -1,3 +1,8 @@
+---
+name: Structured Reasoning
+description: Logical framework using RISEN and Chain-of-Thought for complex problem solving.
+triggers: ["reasoning", "risen", "cot", "thinking", "plan"]
+---
 # Skill: Structured Reasoning (RISEN)
 
 ## Objective

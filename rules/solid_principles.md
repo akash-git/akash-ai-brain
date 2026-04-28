@@ -1,3 +1,8 @@
+---
+name: SOLID Principles
+description: Global standards and constraints for SOLID Principles.
+triggers: ["rule", "solid principles"]
+---
 # Rule: SOLID Principles
 
 ## Objective

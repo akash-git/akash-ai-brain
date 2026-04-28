@@ -1,3 +1,8 @@
+---
+name: Playwright Automation
+description: Global standards and constraints for Playwright Automation.
+triggers: ["rule", "playwright automation"]
+---
 # Rule: Playwright Automation
 
 ## Objective

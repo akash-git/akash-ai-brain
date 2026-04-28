@@ -1,3 +1,8 @@
+---
+name: Accessibility (A11y)
+description: Global standards and constraints for Accessibility.
+triggers: ["rule", "accessibility"]
+---
 # Rule: Accessibility (A11y)
 
 ## Objective

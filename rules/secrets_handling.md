@@ -1,3 +1,8 @@
+---
+name: Secrets & Credentials Handling
+description: Global standards and constraints for Secrets & Credentials Handling.
+triggers: ["rule", "secrets & credentials handling"]
+---
 # Rule: Secrets & Credentials Handling
 
 ## Objective

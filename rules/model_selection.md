@@ -1,3 +1,8 @@
+---
+name: Model Selection & Token Efficiency
+description: Global standards and constraints for Model Selection & Token Efficiency.
+triggers: ["rule", "model selection & token efficiency"]
+---
 # Rule: Model Selection & Token Efficiency
 
 ## Objective

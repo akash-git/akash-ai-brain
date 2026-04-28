@@ -1,3 +1,8 @@
+---
+name: Autonomous Continuous Flow
+description: Global standards and constraints for Autonomous Continuous Flow.
+triggers: ["rule", "autonomous continuous flow"]
+---
 # Rule: Autonomous Continuous Flow
 
 ## Identifier: `AUTO_FLOW`

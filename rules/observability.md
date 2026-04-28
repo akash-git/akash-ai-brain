@@ -1,3 +1,8 @@
+---
+name: Observability & Logging
+description: Global standards and constraints for Observability & Logging.
+triggers: ["rule", "observability & logging"]
+---
 # Rule: Observability & Logging
 
 ## Objective

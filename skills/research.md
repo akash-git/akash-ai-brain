@@ -1,3 +1,8 @@
+---
+name: Systematic Research
+description: Deep investigation patterns for codebase and web research.
+triggers: ["research", "investigate", "find documentation", "grep", "search"]
+---
 # Skill: Systematic Research
 
 ## Objective

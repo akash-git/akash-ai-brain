@@ -1,3 +1,8 @@
+---
+name: Performance & Efficiency
+description: Global standards and constraints for Performance & Efficiency.
+triggers: ["rule", "performance & efficiency"]
+---
 # Rule: Performance & Efficiency
 
 ## Objective

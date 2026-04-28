@@ -1,3 +1,8 @@
+---
+name: Complexity Management
+description: Global standards and constraints for Complexity Management.
+triggers: ["rule", "complexity management"]
+---
 # Rule: Complexity Management
 
 ## Objective

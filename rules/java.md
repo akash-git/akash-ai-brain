@@ -1,3 +1,8 @@
+---
+name: Java Development
+description: Global standards and constraints for Java Development.
+triggers: ["rule", "java development"]
+---
 # Rule: Java Development
 
 ## Objective

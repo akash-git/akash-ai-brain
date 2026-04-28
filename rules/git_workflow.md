@@ -1,3 +1,8 @@
+---
+name: Git Workflow
+description: Global standards and constraints for Git Workflow.
+triggers: ["rule", "git workflow"]
+---
 # Rule: Git Workflow
 
 ## Objective
