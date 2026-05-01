@@ -21,9 +21,10 @@ Distill successful development patterns and workflows from the current session i
      - `description`: A one-sentence summary of what the skill does.
      - `triggers`: Keywords or phrases that should trigger this skill.
 
-3. **Content Extraction**:
+3. **Content Extraction (Compiled Skills Pattern)**:
    - Convert the steps from the `walkthrough.md` into general-purpose instructions.
-   - Include specific tool calls, command sequences, and verification steps.
+   - **CRITICAL**: If the skill involves complex logic, repetitive steps, or multi-step tool execution, you MUST abstract this logic into an executable Python or Bash script (e.g., `core-skills/my_new_skill.py`).
+   - The markdown file should serve as a semantic wrapper and "pointer" to this script (the "Call-by-Reference" pattern), rather than holding a massive prompt.
    - Add a "Constraints" section to define when the skill should NOT be used.
 
 4. **Review & Refinement**:
