@@ -1,3 +1,8 @@
+---
+name: MCP Integration
+description: Standardized tool-use and system connectivity via Model Context Protocol.
+triggers: ["mcp", "tools", "external tools", "mcp-get", "mcp-market"]
+---
 # Skill: Model Context Protocol (MCP) Integration
 
 ## Objective
@@ -28,5 +33,10 @@ Leverage the Model Context Protocol (MCP) to extend agent capabilities with real
      - Implement robust error handling and validation.
      - Document the server's capabilities and configuration requirements.
 
-6. **Monitoring**:
+6. **Automation & Discovery**:
+   - Use `mcp-get` or community registries (e.g., `mcp-market`) to find and install new tools.
+   - Maintain a local `tools/mcp_servers.json` (or similar) to track active integrations.
+   - When a new tool is installed, update this brain's documentation if it provides a general-purpose capability.
+
+7. **Monitoring**:
    - Track tool usage and performance to identify bottlenecks or high-cost operations.

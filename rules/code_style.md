@@ -1,3 +1,8 @@
+---
+name: Coding Standards
+description: Global standards and constraints for Coding Standards.
+triggers: ["rule", "coding standards"]
+---
 # Rule: Coding Standards
 
 ## Objective

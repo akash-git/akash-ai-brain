@@ -1,3 +1,8 @@
+---
+name: Anti-Hallucination & Verification
+description: Global standards and constraints for Anti-Hallucination & Verification.
+triggers: ["rule", "anti-hallucination & verification"]
+---
 # Rule: Anti-Hallucination & Verification
 
 ## Objective

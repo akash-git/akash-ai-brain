@@ -1,3 +1,8 @@
+---
+name: Plain-Language Test Documentation
+description: Global standards and constraints for Plain-Language Test Documentation.
+triggers: ["rule", "plain-language test documentation"]
+---
 # Rule: Plain-Language Test Documentation
 
 ## Objective

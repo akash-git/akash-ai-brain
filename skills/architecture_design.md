@@ -1,3 +1,8 @@
+---
+name: Architecture Design
+description: Planning and documenting complex system changes, diagrams, and implementation plans.
+triggers: ["architecture", "design", "plan", "implementation_plan", "diagram"]
+---
 # Skill: Architecture Design
 
 ## Objective

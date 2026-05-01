@@ -1,3 +1,8 @@
+---
+name: Infrastructure & Sandbox Safety
+description: Global standards and constraints for Infrastructure & Sandbox Safety.
+triggers: ["rule", "infrastructure & sandbox safety"]
+---
 # Rule: Infrastructure & Sandbox Safety
 
 ## Objective

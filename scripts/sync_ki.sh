@@ -4,8 +4,7 @@
 # Purpose : Sync the Antigravity global KI metadata with the current state
 #           of Akash-brain. Symlinks are already live; this script updates
 #           metadata.json (summary, rule count, skill count, timestamp).
-# Usage   : bash scripts/sync_ki.sh
-#           Typically called as a Git post-commit hook.
+# Usage   : bash scripts/sync_ki.sh   (run on-demand anytime)
 # Deps    : jq
 # ==============================================================================
 set -euo pipefail

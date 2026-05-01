@@ -1,3 +1,8 @@
+---
+name: Mandatory TDD & Unit Testing
+description: Global standards and constraints for Mandatory TDD & Unit Testing.
+triggers: ["rule", "mandatory tdd & unit testing"]
+---
 # Rule: Mandatory TDD & Unit Testing
 
 ## Objective

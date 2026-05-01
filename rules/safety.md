@@ -1,3 +1,8 @@
+---
+name: Safety & Security
+description: Global standards and constraints for Safety & Security.
+triggers: ["rule", "safety & security"]
+---
 # Rule: Safety & Security
 
 ## Objective

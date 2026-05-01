@@ -1,3 +1,8 @@
+---
+name: Task Management & Tracking
+description: Global standards and constraints for Task Management & Tracking.
+triggers: ["rule", "task management & tracking"]
+---
 # Rule: Task Management & Tracking
 
 ## Objective

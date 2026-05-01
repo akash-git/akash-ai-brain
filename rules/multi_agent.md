@@ -1,3 +1,8 @@
+---
+name: Multi-Agent Coordination
+description: Global standards and constraints for Multi-Agent Coordination.
+triggers: ["rule", "multi-agent coordination"]
+---
 # Rule: Multi-Agent Coordination
 
 ## Objective

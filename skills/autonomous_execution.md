@@ -1,3 +1,8 @@
+---
+name: Autonomous Execution
+description: Multi-step task automation with self-correction loops and command manifests.
+triggers: ["execute", "automate", "loop", "autoflow", "verification"]
+---
 # Skill: Autonomous Execution
 
 ## Objective

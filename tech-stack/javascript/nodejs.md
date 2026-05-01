@@ -1,3 +1,8 @@
+---
+name: Node.js Development
+description: Global standards and constraints for Node.js Development.
+triggers: ["rule", "node.js development"]
+---
 # Rule: Node.js Development
 
 ## Objective

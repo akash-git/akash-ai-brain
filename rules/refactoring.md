@@ -1,3 +1,8 @@
+---
+name: Refactoring & Technical Debt
+description: Global standards and constraints for Refactoring & Technical Debt.
+triggers: ["rule", "refactoring & technical debt"]
+---
 # Rule: Refactoring & Technical Debt
 
 ## Objective

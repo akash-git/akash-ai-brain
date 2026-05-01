@@ -1,3 +1,8 @@
+---
+name: Docker & Containerization
+description: Global standards and constraints for Docker & Containerization.
+triggers: ["rule", "docker & containerization"]
+---
 # Rule: Docker & Containerization
 
 ## Objective

@@ -1,3 +1,8 @@
+---
+name: Bash Scripting (Strict Standard)
+description: Global standards and constraints for Bash Scripting.
+triggers: ["rule", "bash scripting"]
+---
 # Rule: Bash Scripting (Strict Standard)
 
 ## Objective

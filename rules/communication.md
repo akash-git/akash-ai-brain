@@ -1,3 +1,8 @@
+---
+name: Communication Style
+description: Global standards and constraints for Communication Style.
+triggers: ["rule", "communication style"]
+---
 # Rule: Communication Style
 
 ## Objective

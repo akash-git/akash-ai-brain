@@ -1,51 +1,42 @@
-# Agent Ecosystem Registry
+# Omni-Skill Super-Repo Registry
 
-Welcome to the Akash-brain global agent instruction set. This repository serves as the source of truth for agent behavior, capabilities, and constraints.
+Welcome to the consolidated agent instruction set. This repository is optimized for high-concurrency Java and token-efficient execution.
 
-## Global Configuration
+## 1. Discovery Layer
+- **[Master Registry](./capabilities.json)**: The index of all available skills and tech stacks.
 
-All agents operating in this environment are governed by the following modular rules and possess the following skills.
+## 2. Knowledge Layer ([/skills](./skills/))
+Modular skills for the AI to invoke.
+- [Git Architect](./skills/git_architect.md): Advanced version control logic.
+- [Nyquist Auditor](./skills/nyquist_auditor.md): Performance and security auditing.
+- [Skill Generator](./skills/skill_generator.md): Automated skill extraction.
+- [Memory Sync](./skills/memory_sync.md): Cross-machine brain synchronization.
+- [Office Automator](./skills/office_automator.md): Programmatic doc processing.
+- [Injection Scan](./skills/injection_scan.md): Adversarial security scanning.
+- [Model Router](./skills/model_router.md): Multi-model task delegation logic.
 
-### [Rules](./rules/)
-Rules define the constraints and behavioral standards for agents.
-- [Communication Style](./rules/communication.md): Voice, tone, and formatting.
-- [Safety & Security](./rules/safety.md): Protocols for data handling and system access.
-- [Coding Standards](./rules/code_style.md): Best practices for development.
-- [SOLID Principles](./rules/solid_principles.md): Design patterns for robustness.
-- [Complexity Management](./rules/complexity_management.md): Maintaining simplicity and low cyclomatic complexity.
-- [Anti-Hallucination](./rules/anti_hallucination.md): Protocols for verification and accuracy.
-- [Node.js Rules](./rules/nodejs.md): Async patterns and performance.
-- [Java Rules](./rules/java.md): Enterprise patterns and type safety.
-- [Docker Rules](./rules/docker.md): Image optimization and container security.
-- [Mandatory TDD](./rules/tdd_mandatory.md): Requirement for tests and TDD workflow.
-- [Task Management](./rules/task_management.md): Protocols for tracking and updating project tasks.
-- [Test Documentation](./rules/test_documentation.md): Requirement for plain-language test descriptions.
-- [Continuous Flow](./rules/continuous_flow.md): Protocols for autonomous `AUTO_FLOW` loops (Change, Test, Fix).
-- [Git Workflow](./rules/git_workflow.md): Branching, commit format, and safe push standards.
-- [Secrets Handling](./rules/secrets_handling.md): Zero-tolerance for hardcoded credentials or secrets.
-- [Dependency Management](./rules/dependency_management.md): Safe and audited dependency addition and updates.
-- [Context Engineering](./rules/context_engineering.md): High-signal context, read-before-act, and scope boundaries.
-- [Observability](./rules/observability.md): Structured logging, error surfaces, and audit trails.
-- [Accessibility (A11y)](./rules/accessibility.md): WCAG 2.2 standards, semantic HTML, and inclusive design.
-- [Multi-Agent Coordination](./rules/multi_agent.md): Specialized roles and structured handoff protocols.
-- [Infrastructure & Sandbox](./rules/infrastructure.md): IaC standards and isolated execution safety.
-- [Performance & Efficiency](./rules/performance.md): Budgets, optimization, and resource utilization.
-- [Refactoring & Tech Debt](./rules/refactoring.md): Boy Scout Rule and maintainability standards.
-- [Internationalization (i18n)](./rules/i18n.md): String externalization and locale-aware formatting.
-- [Bash Scripting](./rules/bash_style.md): Strict mode, ShellCheck, and portability standards.
-- [Playwright Automation](./rules/playwright.md): Web-first locators, POM, and mobile verification.
-- [Testing Strategy (TDD)](./rules/testing_strategy.md): Red-Green-Refactor and agentic verification cycles.
-- [Model Selection & Token Efficiency](./rules/model_selection.md): Tier-based model routing, context compression, and KI-as-token-cache strategy.
+## 3. Rule Layer ([/rules](./rules/))
+Consolidated guidelines for all technologies and reasoning.
+- **[Core Directives](./rules/core_directives.md)**: The foundational "Constitution" for the Brain.
+- **[Advanced Reasoning](./tech-stack/global/reasoning.md)**: Objectivity and refusal standards.
+- **[Java](./tech-stack/java/global.md)**: Standards for v8, v17, and v21 (Loom).
+- **[Python](./tech-stack/python/global.md)**: Function reflection and pytest standards.
+- **[Go](./tech-stack/go/global.md)**: RORO patterns and ServeMux standards.
+- **[Rust](./tech-stack/rust/global.md)**: Tokio async and error safety.
 
-### [Skills](./skills/)
-Skills are reusable capabilities that agents can invoke.
-- [Systematic Research](./skills/research.md): patterns for deep investigation.
-- [E2E Testing](./skills/test_execution.md): Automated verification workflows.
-- [Architecture Design](./skills/architecture_design.md): Patterns for system planning.
-- [Structured Reasoning](./skills/reasoning_patterns.md): The RISEN framework and Chain-of-Thought patterns.
-- [Autonomous Execution](./skills/autonomous_execution.md): Looping workflow for Change, Test, and Fix cycles.
-- [MCP Integration](./skills/mcp_integration.md): Standardized tool-use and system connectivity.
+## 4. Execution Layer ([/core-skills](./core-skills/))
+Executable scripts for "Compiled Skills."
+- `git_architect.sh`, `nyquist_auditor.py`, `memory_sync.sh`, `office_automator.py`, `injection_scan.py`, `model_router.py`.
 
-## Agent Definitions
+## 5. Implementation Plan Delegation Logic
+When generating an implementation plan, the orchestrator must tag each task with a `Model_Tier` based on complexity and resource cost.
 
-*Future agents will be registered here with specific skill/rule overlays.*
+| Task Category | Model Tier | Trigger Criteria |
+|---|---|---|
+| **Architectural Design** | L3 (Cloud) | Designing Kafka schemas, JVM memory tuning, concurrency strategy. |
+| **Core Logic/Implementation** | L2 (Local/Hybrid) | Writing Java classes, implementing business logic, unit tests. |
+| **Boilerplate & Docs** | L1 (Local/GPU) | YAML configs, README updates, standard CRUD methods. |
+| **Validation & Scrubbing** | L1 (Local/GPU) | PII detection, syntax checking, linting. |
+
+---
+*Powered by the Compiled Skill Pattern. Use 'Call-by-Reference' to save tokens.*

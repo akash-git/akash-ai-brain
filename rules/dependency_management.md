@@ -1,3 +1,8 @@
+---
+name: Dependency Management
+description: Global standards and constraints for Dependency Management.
+triggers: ["rule", "dependency management"]
+---
 # Rule: Dependency Management
 
 ## Objective

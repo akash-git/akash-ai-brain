@@ -1,0 +1,57 @@
+{
+  "skills": [
+    {
+      "name": "Git Architect",
+      "path": "skills/git_architect.md",
+      "script": "core-skills/git_architect.sh",
+      "triggers": ["git sync", "git push", "resolve conflicts"]
+    },
+    {
+      "name": "Nyquist Auditor",
+      "path": "skills/nyquist_auditor.md",
+      "script": "core-skills/nyquist_auditor.py",
+      "triggers": ["audit", "performance scan", "security audit"]
+    },
+    {
+      "name": "Skill Generator",
+      "path": "skills/skill_generator.md",
+      "triggers": ["generate skill", "extract skill"]
+    },
+    {
+      "name": "Memory Sync",
+      "path": "skills/memory_sync.md",
+      "script": "core-skills/memory_sync.sh",
+      "triggers": ["sync brain", "save learning"]
+    },
+    {
+      "name": "Office Automator",
+      "path": "skills/office_automator.md",
+      "script": "core-skills/office_automator.py",
+      "triggers": ["edit pdf", "create report"]
+    },
+    {
+      "name": "Injection Scan",
+      "path": "skills/injection_scan.md",
+      "script": "core-skills/injection_scan.py",
+      "triggers": ["scan security", "check injection"]
+    }
+  ],
+  "tech_stack": {
+    "java": {
+      "path": "tech-stack/java/",
+      "versions": ["8", "17", "21"]
+    },
+    "python": {
+      "path": "tech-stack/python/global.md"
+    },
+    "go": {
+      "path": "tech-stack/go/global.md"
+    },
+    "rust": {
+      "path": "tech-stack/rust/global.md"
+    },
+    "global": {
+      "path": "tech-stack/global/reasoning.md"
+    }
+  }
+}

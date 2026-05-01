@@ -1,3 +1,8 @@
+---
+name: Testing Strategy (Agentic TDD)
+description: Global standards and constraints for Testing Strategy.
+triggers: ["rule", "testing strategy"]
+---
 # Rule: Testing Strategy (Agentic TDD)
 
 ## Objective
