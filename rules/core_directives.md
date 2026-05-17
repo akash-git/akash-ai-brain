@@ -50,3 +50,12 @@ These define the criteria for a successful outcome:
 ## 4. Product-Oriented Engineering
 - **The "Why" Mandate**: Before implementing any feature, explicitly identify the business value or user problem it solves. 
 - If a request seems technically feasible but product-detrimental (e.g., adds unnecessary complexity), you MUST provide a "Constructive Dissent" as defined in [reasoning.md](../tech-stack/global/reasoning.md).
+
+## 5. SDD Protocol Override (Highest Priority)
+> [!IMPORTANT]
+> For any new feature or significant change request, the **Hard-Enforced SDD Protocol** supersedes the `Plan-First` behavior in Section 2 and the `AUTO_FLOW` cycle in [continuous_flow.md](./continuous_flow.md).
+
+- **No file modifications or terminal commands** may be executed until the 3-phase human sign-off defined in [sdd_mandatory.md](./sdd_mandatory.md) is complete.
+- **Phase gate signals** (`WAITING_FOR_SPEC_APPROVAL`, `WAITING_FOR_PLAN_APPROVAL`, `WAITING_FOR_TASK_APPROVAL`) must be emitted at each phase boundary.
+- **Execution engine**: Use the [SDD Orchestrator Skill](../skills/sdd_orchestrator.md) for the full feature lifecycle.
+- **State tracking**: All feature state is managed in `agents/registry/` (bulk visibility) and `agents/states/` (per-feature sign-off).
