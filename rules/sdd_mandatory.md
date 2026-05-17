@@ -27,8 +27,7 @@ Any violation of this protocol constitutes a **failure of the engineering contra
    - Explicit functional Acceptance Criteria (ACs) in **Given/When/Then** format with unique `AC-IDs`
    - Explicit **Non-Goals** (what this feature will NOT do)
 2. Create the corresponding backlog item (`agents/backlog/<domain>/BKLG-XXX-*.md`) with all ACs as checkboxes.
-3. Write the per-feature sign-off file (`agents/states/FEAT-XXX.state.yaml`) with `phases.specify.status = "pending"`.
-4. Add the feature entry to `agents/registry/specify.yaml`.
+3. Add the feature entry to `agents/registry/specify.yaml` with state `WAITING_FOR_SPEC_APPROVAL`.
 
 **Forbidden in this phase**: Technical architecture, data structures, code blocks, implementation details.
 
@@ -53,8 +52,7 @@ Halt execution completely. Do not proceed to Phase 2 until the human explicitly 
    - API specifications (REST endpoints, Kafka schemas)
    - Onion Architecture layer mapping (Domain / Application / Infrastructure / API)
 3. Write the corresponding test specification (`agents/tests/<domain>/TEST-XXX-*.md`) with Given/When/Then scenarios mapped 1:1 to ACs.
-4. Update `agents/states/FEAT-XXX.state.yaml` → `phases.specify.status = "approved"`, `phases.plan.status = "pending"`.
-5. Move feature entry: remove from `agents/registry/specify.yaml`, append to `agents/registry/plan.yaml`.
+4. Move and update the feature entry: remove from `agents/registry/specify.yaml`, append to `agents/registry/plan.yaml` with `sdd_state: WAITING_FOR_PLAN_APPROVAL` and specify approval details (`spec_approved_by`, `spec_approved_at`).
 
 **Terminal State Signal**:
 ```
@@ -78,8 +76,7 @@ Halt execution completely. Do not proceed to Phase 3 until the human explicitly 
    - **S**mall — completable in a single focused session
    - **T**estable — has a clear definition of done tied to an AC
 3. Create `task.md` listing all atomic work units with status tracking (`[ ]`, `[/]`, `[x]`).
-4. Update `agents/states/FEAT-XXX.state.yaml` → `phases.plan.status = "approved"`, `phases.tasks.status = "pending"`.
-5. Move feature entry: remove from `agents/registry/plan.yaml`, append to `agents/registry/tasks.yaml`.
+4. Move and update the feature entry: remove from `agents/registry/plan.yaml`, append to `agents/registry/tasks.yaml` with `sdd_state: WAITING_FOR_TASK_APPROVAL`, carrying forward previous approvals and appending `plan_approved_by`, `plan_approved_at`, `task_count`, and `tasks_ref`.
 
 **Terminal State Signal**:
 ```
@@ -94,11 +91,10 @@ Halt execution completely. Do not begin implementation until the human explicitl
 **Trigger**: Human confirms Phase 3 approval.
 
 **Actions**:
-1. Move feature entry: remove from `agents/registry/tasks.yaml`, append to `agents/registry/in_progress.yaml`.
-2. Update `agents/states/FEAT-XXX.state.yaml` → `phases.tasks.status = "approved"`, `implementation.status = "in_progress"`.
-3. Execute implementation following the [Autonomous Execution Skill](../skills/autonomous_execution.md) and [Testing Strategy Rule](./testing_strategy.md).
-4. On completion: update `implementation.tests_passing = true`, `implementation.committed = true`.
-5. Move feature entry: remove from `agents/registry/in_progress.yaml`, append to `agents/registry/done.yaml`.
+1. Move and update the feature entry: remove from `agents/registry/tasks.yaml`, append to `agents/registry/in_progress.yaml` with `sdd_state: IN_PROGRESS` and `tasks_approved_by`, `tasks_approved_at`.
+2. Execute implementation following the [Autonomous Execution Skill](../skills/autonomous_execution.md) and [Testing Strategy Rule](./testing_strategy.md).
+3. On completion of all tasks:
+   - Move the feature entry: remove from `agents/registry/in_progress.yaml`, append to `agents/registry/done.yaml` with `sdd_state: DONE`, `tests_passing: true`, `committed: true`, and the `commit_ref` (Git commit SHA).
 
 ---
 
@@ -111,8 +107,7 @@ If you execute any file modification or execution tool (e.g., `write_to_file`, `
 
 ---
 
-## SDD Registry & State Files
+## SDD Registry
 
-- **Registry**: `agents/registry/` — 5 state-wise YAML files tracking all features by lifecycle phase. See [templates/registry/](../templates/registry/).
-- **State Files**: `agents/states/FEAT-XXX.state.yaml` — per-feature phase sign-off sheet. See [templates/states/feature_state.yaml](../templates/states/feature_state.yaml).
+- **Registry**: `agents/registry/` — 5 state-wise YAML files tracking all features, approvals, and audit records by lifecycle phase. See [templates/registry/](../templates/registry/).
 - **Orchestrator**: See [sdd_orchestrator.md](../skills/sdd_orchestrator.md) for the full executable workflow.

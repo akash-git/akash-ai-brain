@@ -34,3 +34,8 @@ Maintain a clean, auditable, and safe Git history for all agent-driven and human
 
 7. **No Force Push**:
    - Never use `git push --force` on shared or remote branches. Use `--force-with-lease` only if absolutely necessary and the user has given explicit approval.
+
+8. **No Automated Commits**:
+   - The AI agent is strictly forbidden from automatically committing code to the repository.
+   - All commits must be explicitly reviewed and approved by the human partner.
+   - The agent should prepare and stage changes, then prompt the human to review and execute the commit, or propose the exact git commit command in a shell tool call that requires explicit human approval before running.

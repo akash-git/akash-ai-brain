@@ -1,0 +1,29 @@
+# agents/registry/in_progress.yaml
+# Tracks all features currently in Phase 4: Active Implementation.
+# To mark a feature complete: remove its entry here, append to done.yaml,
+# and update registry entries accordingly.
+state: "in_progress"
+project: "<project-name>"
+updated_at: "<ISO8601>"
+
+features: []
+
+# --- Example entry ---
+# features:
+#   - id: "FEAT-XXX"
+#     title: "<Feature Title>"
+#     domain: "<domain>"
+#     sdd_state: "IN_PROGRESS"
+#     created_at: "<ISO8601>"
+#     spec_file: "agents/features/<domain>/FEAT-XXX-<name>.md"
+#     backlog_file: "agents/backlog/<domain>/BKLG-XXX-<name>.md"
+#     spec_approved_by: "<human>"
+#     spec_approved_at: "<ISO8601>"
+#     test_spec_file: "agents/tests/<domain>/TEST-XXX-<name>.md"
+#     plan_approved_by: "<human>"
+#     plan_approved_at: "<ISO8601>"
+#     tasks_approved_by: "<human>"
+#     tasks_approved_at: "<ISO8601>"
+#     task_count: <N>
+#     tasks_ref: "<conversation-id>/task.md"
+#     notes: ""

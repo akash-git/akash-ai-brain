@@ -1,0 +1,20 @@
+# agents/registry/specify.yaml
+# Tracks all features currently in Phase 1: Specification (awaiting spec approval).
+# To move a feature forward: remove its entry here, append to plan.yaml,
+# and update registry entries accordingly.
+state: "specify"
+project: "<project-name>"
+updated_at: "<ISO8601>"
+
+features: []
+
+# --- Example entry ---
+# features:
+#   - id: "FEAT-XXX"
+#     title: "<Feature Title>"
+#     domain: "<domain>"
+#     sdd_state: "WAITING_FOR_SPEC_APPROVAL"
+#     created_at: "<ISO8601>"
+#     spec_file: "agents/features/<domain>/FEAT-XXX-<name>.md"
+#     backlog_file: "agents/backlog/<domain>/BKLG-XXX-<name>.md"
+#     notes: ""

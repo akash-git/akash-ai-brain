@@ -1,0 +1,27 @@
+# agents/registry/tasks.yaml
+# Tracks all features currently in Phase 3: Atomic Tasking.
+# To move a feature forward: remove its entry here, append to in_progress.yaml,
+# and update registry entries accordingly.
+state: "tasks"
+project: "<project-name>"
+updated_at: "<ISO8601>"
+
+features: []
+
+# --- Example entry ---
+# features:
+#   - id: "FEAT-XXX"
+#     title: "<Feature Title>"
+#     domain: "<domain>"
+#     sdd_state: "WAITING_FOR_TASK_APPROVAL"
+#     created_at: "<ISO8601>"
+#     spec_file: "agents/features/<domain>/FEAT-XXX-<name>.md"
+#     backlog_file: "agents/backlog/<domain>/BKLG-XXX-<name>.md"
+#     spec_approved_by: "<human>"
+#     spec_approved_at: "<ISO8601>"
+#     test_spec_file: "agents/tests/<domain>/TEST-XXX-<name>.md"
+#     plan_approved_by: "<human>"
+#     plan_approved_at: "<ISO8601>"
+#     task_count: 0
+#     tasks_ref: "<conversation-id>/task.md"
+#     notes: ""

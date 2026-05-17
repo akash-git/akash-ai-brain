@@ -108,12 +108,9 @@ agents/
     tasks.yaml                    # Features in Phase 3 — WAITING_FOR_TASK_APPROVAL
     in_progress.yaml              # Features in active implementation
     done.yaml                     # Completed features (audit log)
-
-  states/                         # Per-feature phase sign-off files
-    FEAT-XXX.state.yaml           # Canonical sign-off sheet for each feature
 ```
 
-> **Global templates** for `registry/` and `states/` live at `global-brain/artifacts/templates/`.
+> **Global templates** for `registry/` live at `global-brain/artifacts/templates/`.
 
 ---
 

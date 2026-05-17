@@ -1,12 +1,12 @@
 ---
 name: SDD Orchestrator
-description: Drives a feature through the full Hard-Enforced SDD lifecycle — Specify → Plan → Tasks → Implementation — interacting with the state-wise registry and per-feature sign-off files.
+description: Drives a feature through the full Hard-Enforced SDD lifecycle — Specify → Plan → Tasks → Implementation — interacting directly with the state-wise registry.
 triggers: ["sdd", "orchestrate", "feature lifecycle", "/specify", "/plan", "/tasks", "new feature", "spec driven"]
 ---
 # Skill: SDD Orchestrator
 
 ## Objective
-Execute the complete Specification-Driven Development lifecycle for a single feature, from initial requirements capture through to committed implementation, while maintaining the state-wise YAML registry and per-feature sign-off files.
+Execute the complete Specification-Driven Development lifecycle for a single feature, from initial requirements capture through to committed implementation, using the state-wise YAML registry as the consolidated source of truth.
 
 This skill is the **execution engine** for [sdd_mandatory.md](../rules/sdd_mandatory.md). That rule defines the constraints; this skill defines the workflow.
 
@@ -15,7 +15,6 @@ This skill is the **execution engine** for [sdd_mandatory.md](../rules/sdd_manda
 ## Prerequisites
 Before starting, verify:
 - The `agents/registry/` directory exists in the project root.
-- The `agents/states/` directory exists in the project root.
 - Templates are available at `global-brain/artifacts/templates/`.
 
 If any directory is missing, create it before proceeding.
@@ -45,27 +44,17 @@ If any directory is missing, create it before proceeding.
 - Mirror ACs from the feature spec as `[ ]` checkboxes
 - Link back to the feature spec
 
-**c) State File** — `agents/states/FEAT-XXX.state.yaml`
-```yaml
-feature_id: "FEAT-XXX"
-phases:
-  specify:
-    status: "pending"
-    sdd_signal: "WAITING_FOR_SPEC_APPROVAL"
-```
-
-**d) Registry Entry** — Append to `agents/registry/specify.yaml`
+**c) Registry Entry** — Append to `agents/registry/specify.yaml`
 ```yaml
 features:
   - id: "FEAT-XXX"
     title: "<Feature Title>"
     domain: "<domain>"
     sdd_state: "WAITING_FOR_SPEC_APPROVAL"
-    backlog_ref: "BKLG-XXX"
-    test_ref: "TEST-XXX"
-    state_file: "agents/states/FEAT-XXX.state.yaml"
-    approved_by: null
-    approved_at: null
+    created_at: "<ISO8601>"
+    spec_file: "agents/features/<domain>/FEAT-XXX-<name>.md"
+    backlog_file: "agents/backlog/<domain>/BKLG-XXX-<name>.md"
+    notes: ""
 ```
 
 **Emit terminal state and halt:**
@@ -73,7 +62,7 @@ features:
 [SDD STATE: WAITING_FOR_SPEC_APPROVAL]
 Feature FEAT-XXX is pending Phase 1 (Specify) approval.
 Review: agents/features/<domain>/FEAT-XXX-<name>.md
-Sign-off: agents/states/FEAT-XXX.state.yaml
+Sign-off directly in: agents/registry/specify.yaml (fill in spec_approved_by, spec_approved_at, and move to plan.yaml)
 ```
 
 ---
@@ -81,13 +70,13 @@ Sign-off: agents/states/FEAT-XXX.state.yaml
 ### Step 3 — Phase 1 → Phase 2 Transition
 *Only execute after human confirms Phase 1 approval.*
 
-1. Update `agents/states/FEAT-XXX.state.yaml`:
-   - `phases.specify.status = "approved"`
-   - `phases.specify.approved_at = "<ISO8601>"`
-   - `phases.plan.status = "pending"`
-2. **Move registry entry**:
+1. **Move and Update registry entry**:
    - Remove feature entry from `agents/registry/specify.yaml`
    - Append to `agents/registry/plan.yaml`
+   - Set `sdd_state: WAITING_FOR_PLAN_APPROVAL`
+   - Set `spec_approved_by: "<human reviewer name>"`
+   - Set `spec_approved_at: "<ISO8601>"`
+   - Include `test_spec_file: "agents/tests/<domain>/TEST-XXX-<name>.md"`
 
 ---
 
@@ -111,7 +100,7 @@ Sign-off: agents/states/FEAT-XXX.state.yaml
 Feature FEAT-XXX is pending Phase 2 (Plan) approval.
 Review: agents/features/<domain>/FEAT-XXX-<name>.md (Technical Design section)
 Review: agents/tests/<domain>/TEST-XXX-<name>.md
-Sign-off: agents/states/FEAT-XXX.state.yaml
+Sign-off directly in: agents/registry/plan.yaml (fill in plan_approved_by, plan_approved_at, and move to tasks.yaml)
 ```
 
 ---
@@ -119,13 +108,15 @@ Sign-off: agents/states/FEAT-XXX.state.yaml
 ### Step 5 — Phase 2 → Phase 3 Transition
 *Only execute after human confirms Phase 2 approval.*
 
-1. Update `agents/states/FEAT-XXX.state.yaml`:
-   - `phases.plan.status = "approved"`
-   - `phases.plan.approved_at = "<ISO8601>"`
-   - `phases.tasks.status = "pending"`
-2. **Move registry entry**:
+1. **Move and Update registry entry**:
    - Remove feature entry from `agents/registry/plan.yaml`
    - Append to `agents/registry/tasks.yaml`
+   - Set `sdd_state: WAITING_FOR_TASK_APPROVAL`
+   - Carry forward `spec_approved_by` and `spec_approved_at`
+   - Set `plan_approved_by: "<human reviewer name>"`
+   - Set `plan_approved_at: "<ISO8601>"`
+   - Include `task_count: 0`
+   - Include `tasks_ref: "<conversation-id>/task.md"`
 
 ---
 
@@ -150,21 +141,14 @@ Create `task.md` with all atomic tasks:
 - [ ] TASK-006: Write integration test for TASK-003 using Testcontainers (AC-003)
 ```
 
-Update `agents/states/FEAT-XXX.state.yaml`:
-```yaml
-phases:
-  tasks:
-    status: "pending"
-    sdd_signal: "WAITING_FOR_TASK_APPROVAL"
-    task_count: <N>
-```
+Update the feature entry inside `agents/registry/tasks.yaml` to set the actual `task_count` value.
 
 **Emit terminal state and halt:**
 ```
 [SDD STATE: WAITING_FOR_TASK_APPROVAL]
 Feature FEAT-XXX is pending Phase 3 (Tasks) approval.
 Review: task.md (<N> atomic tasks)
-Sign-off: agents/states/FEAT-XXX.state.yaml
+Sign-off directly in: agents/registry/tasks.yaml (fill in tasks_approved_by, tasks_approved_at, and move to in_progress.yaml)
 ```
 
 ---
@@ -172,13 +156,13 @@ Sign-off: agents/states/FEAT-XXX.state.yaml
 ### Step 7 — Phase 3 → Implementation Transition
 *Only execute after human confirms Phase 3 approval.*
 
-1. Update `agents/states/FEAT-XXX.state.yaml`:
-   - `phases.tasks.status = "approved"`
-   - `phases.tasks.approved_at = "<ISO8601>"`
-   - `implementation.status = "in_progress"`
-2. **Move registry entry**:
+1. **Move and Update registry entry**:
    - Remove feature entry from `agents/registry/tasks.yaml`
    - Append to `agents/registry/in_progress.yaml`
+   - Set `sdd_state: IN_PROGRESS`
+   - Carry forward `spec` and `plan` approvals
+   - Set `tasks_approved_by: "<human reviewer name>"`
+   - Set `tasks_approved_at: "<ISO8601>"`
 
 ---
 
@@ -191,13 +175,14 @@ Execute tasks from `task.md` following:
 On completion of all tasks:
 1. Verify all tests pass.
 2. Commit using the format: `FEAT-XXX: <feature title> v`
-3. Update `agents/states/FEAT-XXX.state.yaml`:
-   - `implementation.tests_passing = true`
-   - `implementation.committed = true`
-   - `implementation.commit_ref = "<git commit hash>"`
-4. **Move registry entry**:
+3. **Move and Update registry entry**:
    - Remove from `agents/registry/in_progress.yaml`
    - Append to `agents/registry/done.yaml`
+   - Set `sdd_state: DONE`
+   - Carry forward all historical approvals (`spec`, `plan`, `tasks`)
+   - Set `tests_passing: true`
+   - Set `committed: true`
+   - Set `commit_ref: "<git commit hash>"`
 
 ---
 
@@ -206,12 +191,11 @@ On completion of all tasks:
 ```
 specify.yaml → plan.yaml → tasks.yaml → in_progress.yaml → done.yaml
      ↑               ↑            ↑               ↑
-WAITING_FOR_    WAITING_FOR_  WAITING_FOR_    (auto, no
-SPEC_APPROVAL   PLAN_APPROVAL TASK_APPROVAL    gate needed)
+WAITING_FOR_SPEC WAITING_FOR_PLAN WAITING_FOR_TASK (auto, no gate)
 ```
 
 ## Constraints
 - **Never skip a phase** — the `WAITING_FOR_*` signal must be emitted and acknowledged before any transition.
 - **Registry files must be updated atomically** — remove from old state file and append to new in the same agent turn.
-- **State file is the canonical sign-off record** — the registry is for bulk visibility; the state file is the source of truth per feature.
+- **Registry is the canonical sign-off record** — all status, history, and approval details are recorded and updated directly within the registry YAML files.
 - This skill defers to [sdd_mandatory.md](../rules/sdd_mandatory.md) for enforcement logic.
